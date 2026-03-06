@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://classesListView.title"
+      focusComponent="classesesDataGrid">
+    <data>
+        <collection id="classesesDc"
+                    class="com.company.studentmanagement.entity.Classes">
+            <fetchPlan extends="_base">
+                <property name="teacher" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="classesesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Classes e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="classesesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="classesesDataGrid.createAction"/>
+            <button id="editButton" action="classesesDataGrid.editAction"/>
+            <button id="removeButton" action="classesesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="classesesDl"/>
+        </hbox>
+        <dataGrid id="classesesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="classesesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="code"/>
+                <column property="name"/>
+                <column property="teacher"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
